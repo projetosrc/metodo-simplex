@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simplex Solver — Programação Linear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Boot splash -->
+<div id="boot">
+  <div class="boot-title">SIMPLEX OS</div>
+  <div class="boot-bar-wrap"><div class="boot-bar"></div></div>
+  <div class="boot-msg">
+    <span>&#9656; Inicializando módulo simplex.core...</span>
+    <span>&#9656; Carregando algoritmos de otimização...</span>
+    <span>&#9656; Tabelas de variáveis alocadas [OK]</span>
+    <span>&#9656; Sistema pronto.</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-chip">SISTEMA DE OTIMIZAÇÃO LINEAR v2.0 · ONLINE</div>
+    <h1>SIMPLEX SOLVER</h1>
+    <p class="subtitle">// Resolução pelo Método Simplex</p>
+    <p class="meta">PESQUISA OPERACIONAL &nbsp;·&nbsp; PROGRAMAÇÃO LINEAR &nbsp;·&nbsp; TABLEAU</p>
+    <div class="header-divider"></div>
+  </div>
+
+  <!-- Configuração -->
+  <div class="card">
+    <div class="card-corner"></div>
+    <h2><span class="card-icon">&#9881;</span>Configuração do Problema</h2>
+    <div class="config-grid">
+      <div class="config-item">
+        <label for="nVars">Variáveis de Decisão</label>
+        <select id="nVars" onchange="buildTable()">
+          <option value="2">2 variáveis</option>
+          <option value="3">3 variáveis</option>
+          <option value="4">4 variáveis</option>
+        </select>
+      </div>
+      <div class="config-item">
+        <label for="nCons">Restrições (≤)</label>
+        <select id="nCons" onchange="buildTable()">
+          <option value="2">2 restrições</option>
+          <option value="3" selected>3 restrições</option>
+          <option value="4">4 restrições</option>
+          <option value="5">5 restrições</option>
+        </select>
+      </div>
+      <div class="config-item">
+        <label for="objType">Objetivo</label>
+        <select id="objType">
+          <option value="max">Maximizar</option>
+          <option value="min">Minimizar</option>
+        </select>
+      </div>
+    </div>
+    <div class="card-id">SYS::CFG-01</div>
+  </div>
+
+  <!-- Entrada -->
+  <div class="card">
+    <div class="card-corner"></div>
+    <h2><span class="card-icon">&#9638;</span>Função Objetivo e Restrições</h2>
+    <p class="table-hint">
+      &gt; Preencha os coeficientes da função objetivo <strong>F.O.</strong> e de cada restrição.<br>
+      &gt; A coluna <strong>b</strong> representa o lado direito de cada inequação (RHS). Todos os <strong>b ≥ 0</strong>.
+    </p>
+    <div class="table-wrapper">
+      <table id="inputTable"></table>
+    </div>
+    <div class="button-group">
+      <button class="btn btn-primary" onclick="solve()">&#9654; Executar Simplex</button>
+      <button class="btn btn-secondary btn-sm" onclick="loadExample()">&#8635; Exemplo (Máx)</button>
+      <button class="btn btn-secondary btn-sm" onclick="loadExampleMin()">&#8635; Exemplo (Mín)</button>
+      <button class="btn btn-secondary btn-sm" onclick="clearInputs()">&#10005; Limpar</button>
+    </div>
+    <div class="card-id">SYS::INPUT-02</div>
+  </div>
+
+  <!-- Resultado -->
+  <div class="card" id="result">
+    <div class="card-corner"></div>
+    <h2><span class="card-icon">&#10022;</span>Solução Passo a Passo</h2>
+    <div id="steps"></div>
+    <div class="card-id">SYS::OUTPUT-03</div>
+  </div>
+
+</div>
+
+<!-- Status bar -->
+<div class="statusbar">
+  <div class="sb-item"><span class="sb-dot"></span> ONLINE</div>
+  <div class="sb-item">SIMPLEX OS v2.0</div>
+  <div class="sb-item">MÉTODO REVISADO</div>
+  <div class="sb-item"><span class="sb-dot amber"></span> PT-BR</div>
+  <div class="sb-item" id="sb-time">--:--:--</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
